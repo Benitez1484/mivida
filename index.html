@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Leidy 💗 — S-137</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#05000f;--rouge:#c9184a;--rose:#ff4d6d;--blush:#ff85a1;
+  --pink:#ffb3c6;--gold:#f7b731;--cream:#fff1e6;--white:#ffffff;
+  --glass:rgba(255,255,255,0.04);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--ink);color:var(--white);font-family:'EB Garamond',serif;overflow-x:hidden;min-height:100vh}
+::selection{background:var(--rouge);color:#fff}
+
+/* CURSOR desktop only */
+@media(pointer:fine){body{cursor:none}#cursor-dot,#cursor-ring{display:block}}
+#cursor-dot{display:none;position:fixed;width:10px;height:10px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:99999;will-change:transform;box-shadow:0 0 10px var(--rose),0 0 20px var(--blush)}
+#cursor-ring{display:none;position:fixed;width:36px;height:36px;border:1.5px solid rgba(255,77,109,.5);border-radius:50%;pointer-events:none;z-index:99998;will-change:transform;transition:width .2s,height .2s,border-color .2s}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:99990;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 1s ease}
+#loader.gone{opacity:0;pointer-events:none}
+.loader-fairy{font-size:4rem;animation:loaderFairy 1.2s ease-in-out infinite}
+@keyframes loaderFairy{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.loader-text{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,5vw,3rem);color:transparent;background:linear-gradient(90deg,var(--rose),var(--gold),var(--blush));-webkit-background-clip:text;background-clip:text;letter-spacing:.05em}
+.loader-bar{width:min(200px,60vw);height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));animation:loadFill 2.4s ease forwards}
+@keyframes loadFill{to{width:100%}}
+.loader-dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blush);margin:0 4px;animation:dotBounce .8s ease-in-out infinite}
+.loader-dots span:nth-child(2){animation-delay:.15s}
+.loader-dots span:nth-child(3){animation-delay:.3s}
+@keyframes dotBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* CANVAS */
+#c-bg,#c-petals{position:fixed;inset:0;pointer-events:none}
+#c-bg{z-index:0}#c-petals{z-index:2}
+
+/* TINKER BELL */
+#tb{position:fixed;z-index:9990;pointer-events:none;display:flex;align-items:center;justify-content:center;width:70px;height:70px;opacity:0;transition:opacity .3s;will-change:transform}
+#tb.visible{opacity:1}
+#tb-glow{position:absolute;inset:-15px;background:radial-gradient(circle,rgba(255,220,100,.9) 0%,rgba(255,200,80,.3) 40%,transparent 70%);border-radius:50%;animation:tbGlow .7s ease-in-out infinite}
+@keyframes tbGlow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.5);opacity:1}}
+#tb-sprite{font-size:2.6rem;position:relative;z-index:1;filter:drop-shadow(0 0 10px #ffd166)}
+.tb-sparkle{position:fixed;pointer-events:none;z-index:9989;font-size:.9rem;animation:tbSparkAnim .8s ease forwards}
+@keyframes tbSparkAnim{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-30px)) scale(.2)}}
+
+/* HERO */
+.hero{position:relative;z-index:10;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem clamp(1rem,5vw,3rem);overflow:hidden}
+.hero-rings{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,77,109,.15);animation:ringExpand linear infinite}
+@keyframes ringExpand{0%{transform:scale(.5);opacity:.6}100%{transform:scale(2.5);opacity:0}}
+.hero-eyebrow{font-family:'Josefin Sans',sans-serif;font-size:clamp(.6rem,.85vw,.8rem);font-weight:300;letter-spacing:.3em;text-transform:uppercase;color:var(--blush);margin-bottom:1.5rem;opacity:0;animation:fadeSlideUp .8s ease .5s forwards}
+.hero-name{font-family:'Cinzel Decorative',cursive;font-size:clamp(3rem,13vw,12rem);line-height:.95;font-weight:700;background:linear-gradient(135deg,#fff 0%,var(--blush) 30%,var(--rose) 55%,var(--gold) 80%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(255,77,109,.4));opacity:0;animation:nameReveal 1.2s cubic-bezier(.16,1,.3,1) .3s forwards;position:relative;word-break:break-word}
+@keyframes nameReveal{0%{opacity:0;transform:scale(.85) translateY(30px);letter-spacing:.5em}100%{opacity:1;transform:scale(1) translateY(0);letter-spacing:.02em}}
+.hero-name::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:0;height:2px;background:linear-gradient(90deg,transparent,var(--rose),var(--gold),transparent);animation:lineGrow 1s ease 1.5s forwards}
+@keyframes lineGrow{to{width:80%}}
+.hero-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(.95rem,2.2vw,1.3rem);color:rgba(255,255,255,.6);margin-top:2rem;line-height:1.8;max-width:min(550px,90vw);opacity:0;animation:fadeSlideUp .8s ease 1s forwards}
+.hero-hearts{margin-top:2rem;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeSlideUp .8s ease 1.3s forwards}
+.hero-hearts span{font-size:clamp(1.3rem,3.5vw,1.8rem);animation:hFloat ease-in-out infinite;filter:drop-shadow(0 0 6px var(--rose))}
+@keyframes hFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeSlideUp .8s ease 2s forwards}
+.scroll-cue-line{width:1px;height:45px;background:linear-gradient(to bottom,transparent,var(--rose),transparent);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-cue-txt{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{position:relative;z-index:10}
+.section-label{font-family:'Josefin Sans',sans-serif;font-size:.7rem;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--blush);margin-bottom:.8rem;display:block}
+.section-heading{font-family:'Cinzel Decorative',cursive;font-size:clamp(1.2rem,3.5vw,2.4rem);background:linear-gradient(90deg,var(--white),var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
+.section-divider{display:flex;align-items:center;gap:1rem;margin:1rem 0 3rem}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,77,109,.4),transparent)}
+.section-divider span{color:var(--rose);font-size:1.2rem}
+
+/* CARDS */
+.cards-section{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,2rem);max-width:1300px;margin:0 auto;text-align:center}
+.cards-intro{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(.95rem,1.8vw,1.2rem);color:rgba(255,255,255,.55);max-width:min(560px,90vw);margin:0 auto 4rem;line-height:1.8}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2vw,1.5rem)}
+@media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.cards-grid{grid-template-columns:1fr}}
+
+.card{perspective:1200px;cursor:pointer;border-radius:24px;height:clamp(230px,28vw,320px);transition:filter .3s}
+@media(max-width:540px){.card{height:auto}}
+.card:hover{filter:brightness(1.08)}
+
+/* Desktop: real 3D flip */
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1);border-radius:24px}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;border-radius:24px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(1.2rem,3vw,1.8rem) clamp(1rem,2.5vw,1.5rem);text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.card-face>*{position:relative;z-index:1}
+.card-face::after{content:'';position:absolute;top:-60%;left:-40%;width:60%;height:200%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+.card:hover .card-front::after{left:120%}
+.card-back{transform:rotateY(180deg)}
+
+/* Mobile: opacity swap, no 3D */
+@media(max-width:540px){
+  .card-inner{transform-style:flat;height:auto}
+  .card.flipped .card-inner{transform:none}
+  .card-face{position:relative;inset:auto;-webkit-backface-visibility:visible;backface-visibility:visible;min-height:200px}
+  .card-back{transform:none;display:none}
+  .card.flipped .card-front{display:none}
+  .card.flipped .card-back{display:flex}
+}
+
+.card-emoji-wrap{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1rem;background:rgba(255,255,255,.08);box-shadow:0 0 16px rgba(255,255,255,.05)}
+.card-theme{font-family:'Great Vibes',cursive;font-size:clamp(1.5rem,3vw,2rem);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.3);margin-bottom:.4rem}
+.card-sub{font-family:'Josefin Sans',sans-serif;font-size:clamp(.52rem,.8vw,.65rem);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.card-tap{margin-top:.8rem;font-family:'Josefin Sans',sans-serif;font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);animation:tapPulse 2s infinite}
+@keyframes tapPulse{0%,100%{opacity:.3}50%{opacity:.8}}
+.card-msg{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(.88rem,1.4vw,1.05rem);color:rgba(255,255,255,.9);line-height:1.75}
+.card-close-hint{margin-top:1rem;font-family:'Josefin Sans',sans-serif;font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+/* CARD PALETTES */
+.c1 .card-front{background:linear-gradient(145deg,#3d0c11,#7b1a2a,#b5324d)}.c1 .card-back{background:linear-gradient(145deg,#1a0507,#5c1020,#8a2535)}
+.c2 .card-front{background:linear-gradient(145deg,#1a1200,#5c4000,#a07020)}.c2 .card-back{background:linear-gradient(145deg,#0d0900,#3d2900,#6e4c10)}
+.c3 .card-front{background:linear-gradient(145deg,#001a3a,#003a7a,#0060c0)}.c3 .card-back{background:linear-gradient(145deg,#000d1f,#002055,#00408a)}
+.c4 .card-front{background:linear-gradient(145deg,#1a0d2e,#3d1a6e,#6b3fa0)}.c4 .card-back{background:linear-gradient(145deg,#0d0518,#26104a,#4a2870)}
+.c5 .card-front{background:linear-gradient(145deg,#0d2800,#1e5c00,#2e9400)}.c5 .card-back{background:linear-gradient(145deg,#061500,#103200,#1a5400)}
+.c6 .card-front{background:linear-gradient(145deg,#2e0d0d,#7a2020,#c43535)}.c6 .card-back{background:linear-gradient(145deg,#1a0505,#4a1212,#801f1f)}
+.c7 .card-front{background:linear-gradient(145deg,#0a1a2e,#1a3a5c,#2a5a8a)}.c7 .card-back{background:linear-gradient(145deg,#050e1a,#0f2240,#1a3a60)}
+.c8 .card-front{background:linear-gradient(145deg,#2e1a00,#6e3e00,#b06000)}.c8 .card-back{background:linear-gradient(145deg,#1a0d00,#3e2200,#6a3800)}
+.c9 .card-front{background:linear-gradient(145deg,#1a001a,#4a004a,#7a1580)}.c9 .card-back{background:linear-gradient(145deg,#0d000d,#2e002e,#520858)}
+
+/* WITHOUT YOU */
+.without-section{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,2rem);background:linear-gradient(180deg,transparent,rgba(150,0,30,.06),transparent)}
+.without-inner{max-width:1000px;margin:0 auto;text-align:center}
+.without-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.8rem,2vw,1.5rem);margin-top:3rem}
+@media(max-width:640px){.without-grid{grid-template-columns:1fr}}
+.wcard{background:var(--glass);border:1px solid rgba(255,77,109,.15);border-radius:20px;padding:clamp(1.2rem,3vw,2rem) clamp(1rem,2.5vw,1.5rem);text-align:left;display:flex;gap:1rem;transition:transform .35s ease,box-shadow .35s ease,border-color .35s;opacity:0;transform:translateY(40px)}
+.wcard.reveal{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,box-shadow .35s,border-color .35s}
+.wcard:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(201,24,74,.2);border-color:rgba(255,77,109,.4)}
+.wcard-icon{font-size:1.9rem;flex-shrink:0;height:52px;width:52px;display:flex;align-items:center;justify-content:center;background:rgba(255,77,109,.1);border-radius:14px;border:1px solid rgba(255,77,109,.2)}
+.wcard-body h3{font-family:'Cinzel Decorative',cursive;font-size:clamp(.72rem,1.5vw,.88rem);font-weight:400;color:var(--gold);margin-bottom:.5rem;letter-spacing:.03em}
+.wcard-body p{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(.88rem,1.5vw,1rem);color:rgba(255,255,255,.65);line-height:1.75}
+
+/* FLOWER ROW */
+.flower-row{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;padding:1rem .5rem}
+.flower-row span{font-size:clamp(1.2rem,3.5vw,1.6rem);animation:hFloat ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,77,109,.5))}
+
+/* POEM */
+.poem-section{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,2rem);max-width:800px;margin:0 auto;text-align:center}
+.poem-frame{border:1px solid rgba(255,77,109,.25);border-radius:32px;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3rem);background:linear-gradient(145deg,rgba(201,24,74,.06),rgba(123,45,139,.06));position:relative;overflow:hidden}
+.poem-frame::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.poem-frame::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.poem-fleur{font-size:1.8rem;display:block;margin-bottom:1.5rem;animation:hFloat 3s ease-in-out infinite}
+.poem-title{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,5vw,3rem);color:var(--rose);text-shadow:0 0 25px rgba(255,77,109,.5);margin-bottom:2rem}
+.poem-body{font-family:'EB Garamond',serif;font-size:clamp(.93rem,1.8vw,1.2rem);font-style:italic;color:rgba(255,255,255,.8);line-height:2.2;text-align:center}
+.poem-line{display:block;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.poem-line.reveal{opacity:1;transform:translateY(0)}
+.poem-sig{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--gold);margin-top:2.5rem;display:block;text-shadow:0 0 18px rgba(247,183,49,.4)}
+.poem-author{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:.5rem;display:block}
+
+/* KISS BTN */
+.kiss-wrap{text-align:center;padding:2.5rem 1rem 5rem}
+.kiss-btn{display:inline-flex;align-items:center;gap:.8rem;padding:clamp(.9rem,2vw,1.2rem) clamp(1.5rem,4vw,3rem);background:linear-gradient(135deg,var(--rouge),var(--rose),var(--blush));border:none;border-radius:100px;font-family:'Great Vibes',cursive;font-size:clamp(1.3rem,3.5vw,1.8rem);color:#fff;cursor:pointer;letter-spacing:.04em;animation:kissPulse 2.5s ease-in-out infinite;transition:transform .3s;max-width:90vw}
+.kiss-btn:hover{transform:scale(1.06)}
+@keyframes kissPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,24,74,.5)}50%{box-shadow:0 0 0 18px rgba(201,24,74,0)}}
+
+/* FOOTER */
+footer{position:relative;z-index:10;text-align:center;padding:1.5rem;border-top:1px solid rgba(255,255,255,.04)}
+.footer-sig{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+.footer-heart{color:var(--rose);animation:heartbeat 1.5s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.22)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
+
+/* PARTICLES */
+.conf{position:fixed;pointer-events:none;z-index:9900;border-radius:2px;animation:confFall linear forwards}
+@keyframes confFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.hburst{position:fixed;pointer-events:none;z-index:9901;font-size:1.4rem;animation:hburstAnim .9s ease forwards}
+@keyframes hburstAnim{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(.4)}}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.sr.reveal{opacity:1;transform:translateY(0)}
+.sr-delay-1{transition-delay:.1s}.sr-delay-2{transition-delay:.2s}.sr-delay-3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-fairy">🧚‍♀️</div>
+  <div class="loader-text">Preparando algo especial…</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="tb"><div id="tb-glow"></div><div id="tb-sprite">🧚‍♀️</div></div>
+<canvas id="c-bg"></canvas>
+<canvas id="c-petals"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-rings" aria-hidden="true">
+    <div class="ring" style="width:min(300px,80vw);height:min(300px,80vw);animation-duration:4s;animation-delay:0s"></div>
+    <div class="ring" style="width:min(500px,130vw);height:min(500px,130vw);animation-duration:4s;animation-delay:1.3s"></div>
+    <div class="ring" style="width:min(700px,170vw);height:min(700px,170vw);animation-duration:4s;animation-delay:2.6s"></div>
+  </div>
+  <p class="hero-eyebrow">✦ Un universo creado especialmente para ti ✦</p>
+  <h1 class="hero-name">Leidy</h1>
+  <p class="hero-sub">Hay palabras que se quedan cortas.<br>Hay sentimientos que exceden cualquier idioma.<br><em>Este espacio es un intento.</em></p>
+  <div class="hero-hearts">
+    <span style="animation-delay:.0s;animation-duration:2.1s">💗</span>
+    <span style="animation-delay:.3s;animation-duration:2.4s">🌸</span>
+    <span style="animation-delay:.6s;animation-duration:1.9s">💖</span>
+    <span style="animation-delay:.9s;animation-duration:2.7s">🌺</span>
+    <span style="animation-delay:1.2s;animation-duration:2.2s">💕</span>
+    <span style="animation-delay:1.5s;animation-duration:2.5s">🌷</span>
+    <span style="animation-delay:1.8s;animation-duration:2.0s">💝</span>
+  </div>
+  <div class="scroll-cue"><div class="scroll-cue-line"></div><p class="scroll-cue-txt">Desplázate</p></div>
+</section>
+
+<!-- CARDS -->
+<section class="cards-section">
+  <span class="section-label sr">Lo que eres para mí</span>
+  <h2 class="section-heading sr sr-delay-1">Cada Cosa Tiene Tu Nombre</h2>
+  <div class="section-divider sr sr-delay-2"><span>❧</span></div>
+  <p class="cards-intro sr sr-delay-3">El mundo está lleno de cosas hermosas. Pero desde que te conocí, cada cosa hermosa que veo… <em>te recuerda a ti.</em> Toca cada carta y descubre por qué.</p>
+  <div class="cards-grid">
+    <div class="card c1 sr" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">☕</div><span class="card-theme">Café</span><span class="card-sub">el color de tus ojos</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">☕</div><p class="card-msg">El café es cálido, profundo y adictivo. Exactamente como el color marrón dorado de tus ojos. Cuando me miran, siento que me envuelven por dentro. Podría perderme horas ahí y nunca querer salir.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c2 sr sr-delay-1" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">✨</div><span class="card-theme">Oro</span><span class="card-sub">porque tu valor no tiene precio</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">✨</div><p class="card-msg">El oro es raro, valioso y no se oxida con el tiempo. Así eres tú: irremplazable, genuina y lo más preciado que tengo. El mundo entero no alcanzaría para pagarte lo que me das.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c3 sr sr-delay-2" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🌧️</div><span class="card-theme">Lluvia</span><span class="card-sub">como tu risa inesperada</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🌧️</div><p class="card-msg">La lluvia llega cuando menos la esperas y refresca todo lo que toca. Tu risa es así: aparece de pronto, se cuela entre mis pensamientos y limpia cualquier tormenta que haya adentro mío.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c4 sr" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🌌</div><span class="card-theme">Medianoche</span><span class="card-sub">porque tu mirada tiene galaxias</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🌌</div><p class="card-msg">A medianoche el cielo muestra todo lo que esconde de día. Igual que tu mirada: tiene profundidades que solo se revelan cuando me miras de verdad. Ahí hay galaxias enteras que nunca terminaré de explorar.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c5 sr sr-delay-1" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🌸</div><span class="card-theme">Primavera</span><span class="card-sub">porque todo florece contigo</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🌸</div><p class="card-msg">La primavera no pide permiso: llega y todo revive. Contigo pasa lo mismo. Entras a un lugar y la energía cambia, los colores son más vivos y hasta el aire sabe diferente. Eres jardín andante.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c6 sr sr-delay-2" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🕯️</div><span class="card-theme">Vela</span><span class="card-sub">porque iluminas mi oscuridad</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🕯️</div><p class="card-msg">Una vela no necesita ser enorme para cambiar toda la oscuridad de una habitación. Tú eres esa llama. Con tu sola presencia, los rincones más oscuros de mi vida encuentran luz y calor.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c7 sr" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🌊</div><span class="card-theme">Marea</span><span class="card-sub">porque vuelves siempre</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🌊</div><p class="card-msg">La marea se va pero siempre regresa, fiel a su ritmo secreto. Tu amor es así: constante, inevitable y más poderoso de lo que parece a simple vista. Y como el mar, nunca termina.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c8 sr sr-delay-1" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🍯</div><span class="card-theme">Miel</span><span class="card-sub">como tu manera de cuidar</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🍯</div><p class="card-msg">La miel endulza sin esfuerzo y tiene algo que la hace única: no caduca. Así cuidas tú: con dulzura natural, sin fingir, y con una calidez que no envejece. Eres lo más dulce que la vida me ha dado.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+    <div class="card c9 sr sr-delay-2" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-face card-front"><div class="card-emoji-wrap">🌙</div><span class="card-theme">Luna</span><span class="card-sub">porque me encuentras en la oscuridad</span><span class="card-tap">✦ toca para leer ✦</span></div>
+        <div class="card-face card-back"><div class="card-emoji-wrap">🌙</div><p class="card-msg">La luna brilla más fuerte justamente cuando todo está oscuro. No grita, no compite con el sol, simplemente <em>está</em>. Así me encuentras tú cuando me pierdo: silenciosa, constante, perfecta.</p><span class="card-close-hint">✦ toca para cerrar ✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIN TI -->
+<section class="without-section">
+  <div class="without-inner">
+    <span class="section-label sr">Sin ti</span>
+    <h2 class="section-heading sr sr-delay-1">¿Qué Sería de Mí?</h2>
+    <div class="section-divider sr sr-delay-2"><span>❧</span></div>
+    <div class="without-grid">
+      <div class="wcard"><div class="wcard-icon">☀️</div><div class="wcard-body"><h3>El sol seguiría saliendo…</h3><p>…pero yo dejaría de notarlo. Sin ti, los amaneceres serían solo otra hora del día. Tú eres quien les da sentido a las mañanas.</p></div></div>
+      <div class="wcard"><div class="wcard-icon">🎵</div><div class="wcard-body"><h3>La música seguiría sonando…</h3><p>…pero perdería su poder. Desde que te conozco, cada canción tiene tu cara. Sin ti, solo serían notas vacías.</p></div></div>
+      <div class="wcard"><div class="wcard-icon">🧭</div><div class="wcard-body"><h3>Seguiría caminando…</h3><p>…pero sin dirección. Eres mi norte. Cuando todo se desorienta, basta pensar en ti para saber hacia dónde quiero ir.</p></div></div>
+      <div class="wcard"><div class="wcard-icon">🫀</div><div class="wcard-body"><h3>El corazón seguiría latiendo…</h3><p>…pero sin ese ritmo especial que solo tú me provocas. Hay latidos que solo ocurren cuando estás cerca. Son los mejores.</p></div></div>
+      <div class="wcard"><div class="wcard-icon">🌌</div><div class="wcard-body"><h3>El universo seguiría expandiéndose…</h3><p>…pero para mí se volvería pequeño. Contigo, hasta ir al mercado es una aventura. Sin ti, todo lo grande se volvería ordinario.</p></div></div>
+      <div class="wcard"><div class="wcard-icon">🪞</div><div class="wcard-body"><h3>Me vería en el espejo…</h3><p>…y no reconocería al mejor yo. Tú sacas una versión de mí que no existía antes. Sin ti, regresaría a ser una versión incompleta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOWER ROW -->
+<div class="flower-row sr" style="margin:1rem 0">
+  <span style="animation-delay:.0s;animation-duration:2.2s">🌹</span><span style="animation-delay:.2s;animation-duration:2.5s">🌸</span><span style="animation-delay:.4s;animation-duration:1.9s">💐</span><span style="animation-delay:.6s;animation-duration:2.7s">🌺</span><span style="animation-delay:.8s;animation-duration:2.1s">🌷</span><span style="animation-delay:1.0s;animation-duration:2.4s">🌼</span><span style="animation-delay:1.2s;animation-duration:2.0s">🌹</span><span style="animation-delay:1.4s;animation-duration:2.6s">🌸</span><span style="animation-delay:1.6s;animation-duration:2.3s">💐</span><span style="animation-delay:1.8s;animation-duration:2.8s">🌺</span><span style="animation-delay:2.0s;animation-duration:1.8s">🌷</span>
+</div>
+
+<!-- POEM -->
+<section class="poem-section">
+  <div class="poem-frame sr">
+    <span class="poem-fleur">💌</span>
+    <h2 class="poem-title">Mi Promesa, Leidy</h2>
+    <div class="poem-body" id="poemBody">
+      <span class="poem-line">No busco la luna para ti,</span>
+      <span class="poem-line">ya la tengo cuando te miro.</span>
+      <span class="poem-line">&nbsp;</span>
+      <span class="poem-line">No necesito escribir poemas perfectos</span>
+      <span class="poem-line">porque tú ya eres el verso más hermoso</span>
+      <span class="poem-line">que la vida me ha hecho leer.</span>
+      <span class="poem-line">&nbsp;</span>
+      <span class="poem-line">Te amo en los martes silenciosos.</span>
+      <span class="poem-line">Te amo en los días donde todo duele.</span>
+      <span class="poem-line">Te amo incluso cuando no encuentro las palabras.</span>
+      <span class="poem-line">&nbsp;</span>
+      <span class="poem-line">Si el universo me diera a elegir</span>
+      <span class="poem-line">una sola cosa para llevar conmigo,</span>
+      <span class="poem-line">sin dudar, sin pensarlo dos veces…</span>
+      <span class="poem-line"><em>te elegiría a ti.</em></span>
+      <span class="poem-line">&nbsp;</span>
+      <span class="poem-line">Siempre. En cualquier vida.</span>
+      <span class="poem-line">En cualquier versión de este universo.</span>
+      <span class="poem-line"><strong>Siempre tú.</strong></span>
+    </div>
+    <span class="poem-sig">Con todo lo que soy</span>
+    <span class="poem-author">✦ S-137 ✦</span>
+  </div>
+</section>
+
+
+
+<footer><p class="footer-sig">Hecho con <span class="footer-heart">❤</span> por S-137 — Para Leidy, siempre.</p></footer>
+
+<script>
+'use strict';
+const isMobile=window.matchMedia('(pointer:coarse)').matches;
+
+/* LOADER */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{const l=document.getElementById('loader');l.classList.add('gone');setTimeout(()=>l.remove(),1000)},2600);
+});
+
+/* CURSOR */
+if(!isMobile){
+  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(calc(${mx}px - 50%),calc(${my}px - 50%))`},{passive:true});
+  (function ar(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.transform=`translate(calc(${rx}px - 50%),calc(${ry}px - 50%))`;requestAnimationFrame(ar)})();
+}
+
+/* CANVAS SETUP */
+const bgC=document.getElementById('c-bg'),bgX=bgC.getContext('2d');
+const ptC=document.getElementById('c-petals'),ptX=ptC.getContext('2d');
+let cW=0,cH=0;
+function resizeC(){cW=bgC.width=ptC.width=window.innerWidth;cH=bgC.height=ptC.height=window.innerHeight}
+resizeC();
+let rTO;window.addEventListener('resize',()=>{clearTimeout(rTO);rTO=setTimeout(resizeC,250)},{passive:true});
+
+/* AURORA */
+const blobs=[
+  {x:.2,y:.3,r:.35,c:'rgba(201,24,74,',spd:.0003,ph:0},
+  {x:.8,y:.6,r:.28,c:'rgba(123,45,139,',spd:.0004,ph:1.2},
+  {x:.5,y:.85,r:.24,c:'rgba(255,77,109,',spd:.00032,ph:2.5},
+];
+
+/* STARS */
+const SC=isMobile?70:130,stars=[];
+for(let i=0;i<SC;i++)stars.push({x:Math.random(),y:Math.random(),r:.3+Math.random()*1.3,o:Math.random(),d:Math.random()*.01+.004,p:Math.random()*6.28});
+
+/* SHOOTING STARS */
+const shoots=[];
+function maybeShoot(){if(!isMobile&&Math.random()<.004)shoots.push({x:Math.random()*.7,y:Math.random()*.4,len:0,spd:4+Math.random()*3,ang:0.785+Math.random()*.25,al:1})}
+
+/* PETALS */
+const PE=['🌸','🌺','🌷','🌹','💗','💕','💖','✨','🌼'],petals=[],MAX=isMobile?7:13;
+function spawnP(){if(petals.length>=MAX)return;petals.push({x:Math.random()*cW,y:-30,sz:11+Math.random()*15,sp:.5+Math.random()*.9,dr:Math.sin(Math.random()*3.14)*1.2,rot:0,rs:(Math.random()-.5)*.035,em:PE[Math.floor(Math.random()*PE.length)],al:0,max:.6+Math.random()*.3})}
+setInterval(spawnP,isMobile?1000:700);
+
+/* MASTER RAF */
+let frame=0;
+(function loop(){
+  frame++;
+  const t=Date.now(),tf=t*.001;
+
+  /* aurora every 2nd frame */
+  bgX.clearRect(0,0,cW,cH);
+  if(frame%2===0){
+    blobs.forEach(b=>{
+      const bx=(b.x+Math.sin(t*b.spd+b.ph)*.12)*cW,by=(b.y+Math.cos(t*b.spd*1.3+b.ph)*.1)*cH,br=b.r*Math.min(cW,cH);
+      const g=bgX.createRadialGradient(bx,by,0,bx,by,br);
+      g.addColorStop(0,b.c+'0.11)');g.addColorStop(1,b.c+'0)');
+      bgX.fillStyle=g;bgX.beginPath();bgX.arc(bx,by,br,0,6.28);bgX.fill();
+    });
+  }
+
+  /* stars */
+  stars.forEach(s=>{
+    const op=(.2+.8*Math.abs(Math.sin(tf*s.d*8+s.p)))*s.o;
+    bgX.beginPath();bgX.arc(s.x*cW,s.y*cH,s.r,0,6.28);
+    bgX.fillStyle=`rgba(255,255,255,${op.toFixed(2)})`;bgX.fill();
+  });
+
+  /* shooting stars */
+  maybeShoot();
+  for(let i=shoots.length-1;i>=0;i--){
+    const s=shoots[i];s.len+=s.spd;s.al-=.022;
+    if(s.al<=0){shoots.splice(i,1);continue}
+    const x1=s.x*cW,y1=s.y*cH,x2=x1+Math.cos(s.ang)*s.len*3,y2=y1+Math.sin(s.ang)*s.len*3;
+    const g=bgX.createLinearGradient(x1,y1,x2,y2);
+    g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,`rgba(255,200,150,${s.al})`);
+    bgX.strokeStyle=g;bgX.lineWidth=1.5;bgX.beginPath();bgX.moveTo(x1,y1);bgX.lineTo(x2,y2);bgX.stroke();
+  }
+
+  /* petals */
+  ptX.clearRect(0,0,cW,cH);
+  for(let i=petals.length-1;i>=0;i--){
+    const p=petals[i];p.y+=p.sp;p.x+=p.dr;p.rot+=p.rs;
+    if(p.y<100)p.al=Math.min(p.al+.04,p.max);
+    if(p.y>cH-100)p.al=Math.max(p.al-.03,0);
+    if(p.y>cH+40){petals.splice(i,1);continue}
+    ptX.save();ptX.globalAlpha=p.al;ptX.translate(p.x,p.y);ptX.rotate(p.rot);
+    ptX.font=`${p.sz}px serif`;ptX.textAlign='center';ptX.textBaseline='middle';
+    ptX.fillText(p.em,0,0);ptX.restore();
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* TINKER BELL */
+const tb=document.getElementById('tb');
+let tbX=200,tbY=200,tbTX=400,tbTY=300,tbRun=false,tbTO,tbSpark=0;
+function showTB(tx,ty){
+  tbTX=tx-30;tbTY=ty-50;
+  if(!tbRun){tbX=tx+80;tbY=ty+60;tbRun=true;animTB()}
+  tb.classList.add('visible');clearTimeout(tbTO);
+  tbTO=setTimeout(()=>{tb.classList.remove('visible');setTimeout(()=>{tbRun=false},300)},4000);
+}
+function animTB(){
+  if(!tbRun)return;
+  tbX+=(tbTX-tbX)*.09;tbY+=(tbTY-tbY)*.09;
+  tb.style.left=tbX+'px';tb.style.top=tbY+'px';
+  const now=Date.now();
+  if(now-tbSpark>110&&(Math.abs(tbTX-tbX)>4||Math.abs(tbTY-tbY)>4)){tbSpark=now;spawnSpark(tbX+35,tbY+35)}
+  requestAnimationFrame(animTB);
+}
+function spawnSpark(x,y){
+  const el=document.createElement('div');el.className='tb-sparkle';
+  el.textContent=['✨','⭐','💫','🌟'][Math.floor(Math.random()*4)];
+  el.style.cssText=`left:${x+(Math.random()-.5)*18}px;top:${y+(Math.random()-.5)*18}px;--dx:${(Math.random()-.5)*36}px;--dy:${-18-Math.random()*28}px`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),850);
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#tb')||e.target.closest('.kiss-btn'))return;
+  showTB(e.clientX,e.clientY);burstHearts(e.clientX,e.clientY,isMobile?3:5);
+},{passive:true});
+
+/* CARD FLIP */
+function flipCard(card){
+  const was=card.classList.contains('flipped');
+  document.querySelectorAll('.card.flipped').forEach(c=>c.classList.remove('flipped'));
+  if(!was){
+    card.classList.add('flipped');
+    const r=card.getBoundingClientRect();
+    showTB(r.left+r.width/2,r.top+r.height/2);
+    burstHearts(r.left+r.width/2,r.top+r.height/2,isMobile?5:8);
+  }
+}
+
+/* HEARTS */
+const HE=['💗','💕','💖','💝','💞','❤️','🌸'];
+function burstHearts(x,y,n){
+  for(let i=0;i<n;i++)setTimeout(()=>{
+    const el=document.createElement('div');el.className='hburst';
+    el.textContent=HE[Math.floor(Math.random()*HE.length)];
+    el.style.cssText=`left:${x+(Math.random()-.5)*55}px;top:${y+(Math.random()-.5)*38}px`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),950);
+  },i*65);
+}
+
+/* KISS */
+function sendKiss(){
+  const cols=['#ff4d6d','#ffd166','#c77dff','#ff85a1','#fff1e6','#f7b731','#ffb3c6'];
+  const n=isMobile?55:95;
+  for(let i=0;i<n;i++)setTimeout(()=>{
+    const el=document.createElement('div');el.className='conf';
+    el.style.cssText=`left:${Math.random()*100}vw;background:${cols[Math.floor(Math.random()*cols.length)]};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*.5}s`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),4500);
+  },i*28);
+  const r=document.querySelector('.kiss-btn').getBoundingClientRect();
+  showTB(r.left+r.width/2,r.top-20);burstHearts(r.left+r.width/2,r.top,isMobile?10:18);
+}
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('reveal');obs.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+const wObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){document.querySelectorAll('.wcard').forEach((w,i)=>setTimeout(()=>w.classList.add('reveal'),i*130));wObs.unobserve(x.target)}}),{threshold:.05});
+const wg=document.querySelector('.without-grid');if(wg)wObs.observe(wg);
+const pObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.poem-line').forEach((l,i)=>setTimeout(()=>l.classList.add('reveal'),i*100));pObs.unobserve(x.target)}}),{threshold:.08});
+const pb=document.getElementById('poemBody');if(pb)pObs.observe(pb);
+</script>
+</body>
+</html>
